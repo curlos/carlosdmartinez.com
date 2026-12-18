@@ -115,7 +115,7 @@ async function ProjectDetails({ params }: Pick<PageProps<"/projects/[slug]">, "p
         <p className="max-w-[760px] text-xl text-text-2">{page.summary}</p>
         <div className="flex flex-wrap gap-3">
           {page.buttons.map(({ label, href }, i) => {
-            const primary = i === 0 && (label === "Live demo" || label === "Add to Chrome");
+            const primary = i === 0 && (label === "Live demo" || label === "Add to Chrome" || label === "Download");
             const Icon = primary ? ExternalLink : Code;
             return (
               <a
@@ -174,6 +174,7 @@ async function ProjectDetails({ params }: Pick<PageProps<"/projects/[slug]">, "p
           Key features
         </SectionHeading>
         <FeatureGrid features={page.features} />
+        {page.credit && <p className="mt-4 text-sm text-muted">{page.credit}</p>}
       </section>
 
       <section aria-labelledby={`${project.slug}-built-h`} className="section-y">

@@ -4,7 +4,7 @@ import { PROJECTS } from "./pages";
 test("home page renders", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1, name: "Carlos Martinez" })).toBeVisible();
-  await expect(page.getByRole("article")).toHaveCount(3);
+  await expect(page.getByRole("article")).toHaveCount(4);
   for (const id of ["projects", "experience", "skills", "about", "contact"]) {
     await expect(page.locator(`section#${id}`)).toBeVisible();
   }

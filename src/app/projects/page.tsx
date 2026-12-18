@@ -28,7 +28,7 @@ export default function ProjectsPage() {
         All projects
       </h1>
       <p className="mb-10 text-lg text-muted">{DESCRIPTION}</p>
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-6">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,440px),1fr))] gap-6">
         {projects.map((project, i) => (
           <ProjectCard key={project.slug} project={project} as="h2" priority={i === 0} />
         ))}

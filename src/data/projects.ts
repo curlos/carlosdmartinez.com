@@ -2,7 +2,7 @@ import type { StaticImageData } from "next/image";
 import statlyIcon from "@/assets/icons/statly.svg";
 import playerLensIcon from "@/assets/icons/player-lens.svg";
 import sneakerPalaceIcon from "@/assets/icons/sneaker-palace.webp";
-import panelyzeIcon from "@/assets/icons/panelyze.webp";
+import panelyzeIcon from "@/assets/icons/panelyze.svg";
 import markbackIcon from "@/assets/icons/markback.svg";
 import murmurIcon from "@/assets/icons/murmur.svg";
 import reelhouseIcon from "@/assets/icons/reelhouse.svg";
@@ -18,11 +18,14 @@ import reelhouseMoviesPageWithFilterChipsAndAGrid from "@/assets/projects/reelho
 import reelhouseHomePageWithAFeaturedShowBanner from "@/assets/projects/reelhouse--home-page-with-a-featured-show-banner.webp";
 import reelhouseTvShowPageWithATrailerDetailsAnd from "@/assets/projects/reelhouse--tv-show-page-with-a-trailer-details-and-seasons.webp";
 import reelhouseProfilePageWithSubscriptionPlans from "@/assets/projects/reelhouse--profile-page-with-subscription-plans.webp";
-import panelyzeAFullMangaPageOnTheLeftAndTheSa from "@/assets/projects/panelyze--a-full-manga-page-on-the-left-and-the-same-page-sp.webp";
-import panelyzeAMangaPageAnArrowAndTheSeparateP from "@/assets/projects/panelyze--a-manga-page-an-arrow-and-the-separate-panel-image.webp";
-import panelyzeAVideoMadeFromMangaPanelsPlayingO from "@/assets/projects/panelyze--a-video-made-from-manga-panels-playing-one-panel-a.webp";
-import panelyzeMangadexDownloaderScreen from "@/assets/projects/panelyze--mangadex-downloader-screen.webp";
-import panelyzePanelConverterScreenWithAChapterFo from "@/assets/projects/panelyze--panel-converter-screen-with-a-chapter-folder-selec.webp";
+import panelyze1PageBecomes7Panels from "@/assets/projects/panelyze--1-page-becomes-7-panels.webp";
+import panelyzeAFullPageOnAPhoneNextToOnePanel from "@/assets/projects/panelyze--a-full-page-on-a-phone-next-to-one-panel-on-a-phone.webp";
+import panelyzeThe71DownloadedPagesOfAChapter from "@/assets/projects/panelyze--the-71-downloaded-pages-of-a-chapter.webp";
+import panelyzePage27AndThe7PanelsCutFromIt from "@/assets/projects/panelyze--page-27-and-the-7-panels-cut-from-it.webp";
+import panelyzeAJapanesePageAndTheSamePageInEnglish from "@/assets/projects/panelyze--a-japanese-page-and-the-same-page-in-english.webp";
+import panelyzeAnEyeInAPanelBeforeAndAfterUpscaling from "@/assets/projects/panelyze--an-eye-in-a-panel-before-and-after-upscaling.webp";
+import panelyzeTheVideoReadingABubbleAloud from "@/assets/projects/panelyze--the-video-reading-a-bubble-aloud.webp";
+import panelyzeTheFourResultsOfOnePipelineRun from "@/assets/projects/panelyze--the-four-results-of-one-pipeline-run.webp";
 import playerlensAll22PlayersOnBothTeamsWithTheir from "@/assets/projects/playerlens--all-22-players-on-both-teams-with-their-live-ratin.webp";
 import playerlensAnalystCommentaryAndRatingLogInSpa from "@/assets/projects/playerlens--analyst-commentary-and-rating-log-in-spanish.webp";
 import playerlensHowThisWasMadeInterpreterMomentsCo from "@/assets/projects/playerlens--how-this-was-made-interpreter-moments-commentator-.webp";
@@ -68,6 +71,8 @@ export type Project = {
     stack: string[];
   };
   liveUrl?: string;
+  /** Card link text for liveUrl; defaults to "Live demo". */
+  liveLabel?: string;
   codeUrl: string;
   page: ProjectPage;
 };
@@ -82,6 +87,8 @@ export type Feature = {
   fit?: "contain";
   /** object-position of the 16:10 crop. Defaults to "top left". */
   position?: string;
+  /** Width / height of the frame instead of 16:10, for wide images that should fill it edge to edge (e.g. 2). */
+  aspect?: number;
   /** Not rendered: notes which screenshot is still needed. The feature stays hidden until `image` is set. */
   placeholder?: string;
 };
@@ -125,9 +132,11 @@ export type Story = {
 
 export type ProjectPage = {
   summary: string;
-  /** The first button is the filled one (Live demo or Add to Chrome when there is one). */
+  /** The first button is the filled one (Live demo, Add to Chrome or Download when there is one). */
   buttons: { label: string; href: string }[];
   note?: string;
+  /** Credit for third-party art shown on the page, under the feature images. */
+  credit?: string;
   stack: string[];
   stats: { value: string; label: string }[];
   top: { image: StaticImageData; alt: string; position: string };
@@ -363,7 +372,7 @@ const pages: Record<string, ProjectPage> = {
         href: "https://github.com/curlos/player-lens",
       },
     ],
-    note: 'Built for the Microsoft x Premier League "Inside the Game" hackathon.',
+    note: 'Built for the Microsoft x Premier League "Inside the Game" hackathon (2026).',
     stack: [
       "Microsoft Agent Framework",
       "GPT-4.1 mini (Microsoft Foundry)",
@@ -397,7 +406,7 @@ const pages: Record<string, ProjectPage> = {
       position: "center",
     },
     overview:
-      'Football commentary follows the ball, but many fans follow players. Player Lens lets you pick any of the 22 players and get your own AI commentator talking about that player all match, including off-ball work like pressing that normal coverage skips. It was my entry to the Microsoft x Premier League "Inside the Game" hackathon.',
+      'Football commentary follows the ball, but many fans follow players. Player Lens lets you pick any of the 22 players and get your own AI commentator talking about that player all match, including off-ball work like pressing that normal coverage skips. I built it for the Microsoft x Premier League "Inside the Game" hackathon in 2026.',
     features: [
       {
         title: "Pick any player",
@@ -744,97 +753,158 @@ const pages: Record<string, ProjectPage> = {
     role: "I built the first version by hand. For the later rework, I planned each change (RTK Query caching, route security, accessibility and the test suite), used Claude Code to help build it, and reviewed the changes in small batches and tested them by hand. I decided what to test and reviewed every test.",
   },
   panelyze: {
+    video: {
+      mp4: "/videos/panelyze-demo.mp4",
+      webm: "/videos/panelyze-demo.webm",
+      poster: "/posters/panelyze-demo.webp",
+      width: 1920,
+      height: 1080,
+    },
     summary:
-      "A desktop app that uses AI to split manga and comic pages into separate panels, so they're easy to read on a phone.",
+      "A desktop app that turns manga pages into phone-sized panels, then translates, sharpens and reads them aloud, using AI on your own computer.",
     buttons: [
+      {
+        label: "Download",
+        href: "https://github.com/curlos/panelyze/releases/latest",
+      },
       {
         label: "Code",
         href: "https://github.com/curlos/panelyze",
       },
     ],
-    note: "Desktop app (Python): no live demo yet.",
-    stack: ["Python", "Flet", "Pillow", "Magi v2 model", "MangaDex API", "Google Colab"],
-    stats: [],
+    note: "Free and open source, for Windows and Mac.",
+    credit:
+      "Spy x Family © Tatsuya Endo / Shueisha. Shown to demonstrate the tool. Read it officially on Shonen Jump+, MANGA Plus or VIZ.",
+    stack: [
+      "Python",
+      "PyTorch",
+      "Claude, OpenAI and Gemini APIs",
+      "Ollama",
+      "Core ML",
+      "Magi v2",
+      "MangaJaNai",
+      "FFmpeg",
+      "Flet",
+      "pytest",
+      "GitHub Actions",
+    ],
+    stats: [
+      {
+        value: "31,402 panels",
+        label: "Cut from a whole 334-chapter series (6,712 pages) in just over an hour",
+      },
+      {
+        value: "90 → 10 min",
+        label: "To split and sharpen 73 pages on Windows, on the GPU instead of the CPU, with identical panels",
+      },
+      {
+        value: "1,500+ tests",
+        label: "Run by GitHub Actions on every push, plus a clean-install check on a fresh Mac and Windows machine",
+      },
+    ],
     top: {
-      image: panelyzeAFullMangaPageOnTheLeftAndTheSa,
-      alt: "A full manga page on the left and the same page split into separate panel images on the right",
-      position: "center",
+      image: panelyzeAFullPageOnAPhoneNextToOnePanel,
+      alt: "Panelyze demo on Spy x Family Chapter 1: Download, Pages to Panels, Upscale Images, Images to Video, Translate and Pipeline",
+      position: "top",
     },
     overview:
-      "Panelyze is a Python desktop app that turns manga and comic pages into one image per panel. I read a lot of manga, and full pages are hard to read on a phone, so I built the app around Magi, an open-source research model that finds panels on manga pages. It can also download chapters from MangaDex and turn panels into a video.",
+      "Panelyze is a desktop app that makes manga readable on a phone. On a phone, a full manga page is about half the size of a printed volume, so the text is tiny and you end up zooming. Paste a link to a chapter or a whole series and click once: AI models on your own computer split every page into panels in reading order, translate and sharpen them, and save comic files that work in any reader app.",
     features: [
       {
-        title: "Panel splitting",
-        description: "Finds each panel with the Magi model and saves it as its own image.",
-        page: "Panel converter screen",
-        image: panelyzeAMangaPageAnArrowAndTheSeparateP,
-        alt: "A manga page, an arrow, and the separate panel images Panelyze cut from it",
+        title: "A whole series from one link",
+        description: "Works with MangaDex, Internet Archive and other web pages, one chapter or hundreds at a time.",
+        page: "Download tab",
+        image: panelyzeThe71DownloadedPagesOfAChapter,
+        alt: "The 71 downloaded pages of Spy x Family Chapter 1 in their folder",
+        aspect: 2.145,
+      },
+      {
+        title: "Pages cut into phone-sized panels",
+        description:
+          "An AI model saves each panel as its own image in reading order, with nothing cut off: no dialogue lost in 3,463 test pages.",
+        page: "Pages to Panels tab",
+        image: panelyzePage27AndThe7PanelsCutFromIt,
+        alt: "Page 27 of Spy x Family Chapter 1 with its 7 panels numbered in reading order, next to the 7 panel images; the chapter's 71 pages became 325 panels",
+        aspect: 2.145,
+      },
+      {
+        title: "Blurry panels made sharp",
+        description:
+          "Panels look sharp on a big screen, at 1080p, 1440p or 4K, on any computer, and fastest on a GPU or Apple's Neural Engine.",
+        page: "Upscale Images tab",
+        image: panelyzeAnEyeInAPanelBeforeAndAfterUpscaling,
+        alt: "Anya's eye in panel 2 of page 27: blurry as downloaded on the left, sharp after upscaling to 1440p on the right",
+        aspect: 2.171,
+      },
+      {
+        title: "Chapters read aloud as video",
+        description:
+          "A free online voice reads each bubble as it's highlighted, so you can sit back and watch a chapter instead of reading it.",
+        page: "Images to Video tab",
+        image: panelyzeTheVideoReadingABubbleAloud,
+        alt: "A 33-minute video made from Chapter 1 playing page 27, with Anya's bubble highlighted and a speaker icon as it's read aloud",
+        aspect: 2.171,
         position: "center",
       },
       {
-        title: "Batch processing",
-        description: "Converts a whole folder of chapters in one run.",
-        page: "Panel converter screen",
-        image: panelyzePanelConverterScreenWithAChapterFo,
-        alt: "Panel converter screen with a chapter folder selected",
+        title: "Japanese pages in English",
+        description:
+          "Erases the original text and fits the English into each bubble, from Japanese or 30 other languages, free with AI on your computer.",
+        page: "Translate tab",
+        image: panelyzeAJapanesePageAndTheSamePageInEnglish,
+        alt: "Page 24 of Spy x Family in Japanese, next to the same page translated into English by Panelyze",
+        aspect: 2.025,
       },
       {
-        title: "Chapter downloads",
-        description: "Downloads manga chapters from MangaDex.",
-        page: "Downloader screen",
-        image: panelyzeMangadexDownloaderScreen,
-        alt: "MangaDex downloader screen",
-      },
-      {
-        title: "Panels to video",
-        description: "Turns panels into a video timed to reading speed.",
-        page: "Video creator",
-        image: panelyzeAVideoMadeFromMangaPanelsPlayingO,
-        alt: "A video made from manga panels, playing one panel at a time",
-        fit: "contain",
+        title: "Every step in one click, overnight",
+        description: "Pick a series, tick the steps and go to bed: it all runs as one job and can be ready by morning.",
+        page: "Pipeline tab",
+        image: panelyzeTheFourResultsOfOnePipelineRun,
+        alt: "The results of one Pipeline run, 4 steps in 23m41s: 71 downloaded pages, page 27 cut into 7 panels, a panel before and after upscaling, and a 33-minute video",
+        aspect: 2.025,
       },
     ],
     architecture: {
       label:
-        "Architecture: a Flet desktop UI drives a Python panel pipeline that uses the Magi model and MangaDex; speed tests ran the model on Google Colab GPUs",
+        "Architecture: a Flet desktop app starts jobs that run through a Python processing pipeline, one step per tab. The steps get pages from MangaDex, web pages or comic files, run AI models in PyTorch on the best GPU or the CPU (Magi, MangaJaNai, Hayai OCR, LaMa) plus the waifu2x upscaler, and send the text to a translator: Ollama on the computer, or a cloud API. Each step saves its progress, so a stopped run can resume.",
       height: 300,
       nodes: [
         {
           id: "n0",
-          title: "Flet desktop UI",
-          sub: "Python",
+          title: "App interface",
+          sub: "Python · Flet · 6 tabs",
           x: 0,
           y: 20,
           hub: false,
         },
         {
           id: "n1",
-          title: "Panel pipeline",
-          sub: "Python · Pillow",
+          title: "Processing pipeline",
+          sub: "one step per tab · resumes",
           x: 398,
           y: 20,
           hub: true,
         },
         {
           id: "n2",
-          title: "Magi v2 model",
-          sub: "finds panels on a page",
+          title: "Local AI models",
+          sub: "PyTorch · GPU or CPU",
           x: 796,
           y: 20,
           hub: false,
         },
         {
           id: "n3",
-          title: "MangaDex",
-          sub: "chapter downloads",
+          title: "Manga sources",
+          sub: "MangaDex · web · comic files",
           x: 240,
           y: 210,
           hub: false,
         },
         {
           id: "n4",
-          title: "Google Colab GPU",
-          sub: "faster runs via Flask + ngrok",
+          title: "Translation models",
+          sub: "Ollama (local) · cloud APIs",
           x: 556,
           y: 210,
           hub: false,
@@ -844,7 +914,7 @@ const pages: Record<string, ProjectPage> = {
         {
           from: "n0",
           to: "n1",
-          label: "folders",
+          label: "jobs",
           line: [262, 62, 396, 62],
           labelAt: [329, 52],
           anchor: "middle",
@@ -852,54 +922,60 @@ const pages: Record<string, ProjectPage> = {
         {
           from: "n1",
           to: "n2",
-          label: "panel boxes",
+          label: "images",
           line: [660, 62, 794, 62],
           labelAt: [727, 52],
           anchor: "middle",
+          twoWay: true,
         },
         {
-          from: "n1",
-          to: "n3",
+          from: "n3",
+          to: "n1",
           label: "pages",
-          line: [528, 106, 370, 208],
-          labelAt: [463, 157],
-          anchor: "start",
+          line: [370, 208, 526, 108],
+          labelAt: [430, 170],
+          anchor: "end",
         },
         {
           from: "n1",
           to: "n4",
-          label: "pages",
+          label: "text",
           line: [528, 106, 686, 208],
-          labelAt: [621, 157],
+          labelAt: [624, 170],
           anchor: "start",
+          twoWay: true,
         },
       ],
     },
     stories: [
       {
-        title: "Getting GPU speed without an NVIDIA card",
+        title: "Never losing a line of dialogue",
         problem:
-          "The model is built for NVIDIA GPUs (CUDA). It ran on my Mac, but slowly, and my gaming PC's AMD GPU couldn't use CUDA.",
+          "Manga is drawn to be read as a whole page, and artists break the panel borders: bubbles cross into the next panel, and one character can span three. Cut along the borders, and panels go missing, bubbles get cut, and lines are read twice.",
         whatIDid:
-          "Ran the model in a Flask server on Google Colab's GPUs, exposed through ngrok, and sent pages to it from my laptop.",
+          "Set the rule (every panel and every line shown once, nothing cut) and judged hundreds of before-and-after images. The panel boxes now work together with the character and text positions: missed panels come back, and a panel grows to keep a bubble with its speaker or a character whole.",
+        result: "0 lost lines across 3,463 test pages, with 1,234 repeated lines hidden.",
+      },
+      {
+        title: "Running all night without crashing or losing work",
+        problem:
+          "A whole series can take days to process, but stopping a run wiped its progress, and making one chapter's video could use 13 GB of memory, more than many laptops can spare.",
+        whatIDid:
+          "Every step now records what it finished and with which settings, so a stopped run skips finished work, and a crash never leaves a half-done chapter. Then I ran whole series overnight to find what breaks: the video step held every panel in memory (about 50 MB each) and now keeps one 6 MB frame.",
         result:
-          "On one page, Colab's A100 GPU was about 7x faster than a CPU. On a full chapter, Colab's L4 GPU was no faster than my Mac, so the speed-up depends on the GPU.",
+          "Memory stayed flat at about 3 GB through 9 hours of upscaling, and a whole 98-chapter series (15,489 panels) finished across two runs, stopped and picked up in between.",
       },
       {
-        title: "A sudden 10x slowdown",
-        problem: "Colab went from about 10 to about 100 seconds per page.",
+        title: "Judging translations in a language I don't read",
+        problem:
+          "I added Translate for a series that stopped in English, but I don't read Japanese, so I couldn't tell which of 9 local AI models translated best.",
         whatIDid:
-          "Tested until I found that a while True loop I'd added to watch log messages was using up the machine.",
-        result: "Removing it brought the speed back.",
-      },
-      {
-        title: "From coordinates to images",
-        problem: "The model returns panel coordinates, not images.",
-        whatIDid: "Cropped each panel out of the page with Pillow and saved it as its own image.",
-        result: "A page becomes a folder of panel images.",
+          "Made it countable: every model translated the same pages of chapters that have an official English version, and clear mistakes (wrong meaning, wrong speaker) were counted line by line against it.",
+        result:
+          "The best free model made 21 mistakes on a 22-page chapter, half as many as the other model its size (43). Cloud models (Gemini, GPT, Claude) made 0–1 where it made 4 on the first 3 pages, for cents a chapter.",
       },
     ],
-    role: "I designed the app, chose the model, ran the speed tests and built the interface in Flet. I used ChatGPT for parts of the code, such as the cropping refactor and the MangaDex download wrapper. I didn't train the model; I integrated an existing open-source one.",
+    role: "I led Panelyze solo, as product owner. After building the 2025 prototype, I defined every feature in detail and directed Claude Code, which drafted the plans and wrote the code and 1,500+ tests, with a second AI agent reviewing every change. I approved every plan, set the quality bars (no lost dialogue, the same results on GPU and CPU), went through every changed file until I understood the logic, and tested each feature on Mac and Windows.",
   },
   markback: {
     video: {
@@ -1475,6 +1551,25 @@ export const projects: Project[] = [
     page: pages["statly"],
   },
   {
+    slug: "panelyze",
+    name: "Panelyze",
+    icon: { image: panelyzeIcon },
+    card: {
+      image: panelyze1PageBecomes7Panels,
+      alt: "1 page becomes 7 panels: a Spy x Family page with its 7 panels outlined in color and numbered, next to the same 7 panels as separate images, each framed in its color",
+      position: "center",
+      background: "#2e3440",
+      description:
+        "Desktop app that uses local AI models to get manga ready to read on a phone in one click: split into panels, translated, sharpened and read aloud.",
+      badge: "Achievement: 3,463 pages split, 0 dialogue lines lost",
+      stack: ["Python", "PyTorch", "Ollama", "Core ML", "GitHub Actions"],
+    },
+    liveUrl: "https://github.com/curlos/panelyze/releases/latest",
+    liveLabel: "Download",
+    codeUrl: "https://github.com/curlos/panelyze",
+    page: pages["panelyze"],
+  },
+  {
     slug: "player-lens",
     name: "Player Lens",
     icon: { image: playerLensIcon },
@@ -1482,7 +1577,7 @@ export const projects: Project[] = [
       image: playerlensPlayerLensAt8842GLimaScoresTheW,
       alt: "Player Lens at 88:42: G. Lima scores the winner to make it 3-2, with his 8.9 rating, commentary line and rating log",
       description:
-        "Built for the Microsoft x Premier League hackathon: a live 2D football match where you follow one player, with a personal AI commentator.",
+        "A live 2D football match where you follow one player, with a personal AI commentator. Built for the Microsoft x Premier League hackathon.",
       badge: "Achievement: 5-agent AI pipeline",
       stack: ["Python", "FastAPI", "React", "Agent Framework", "Azure"],
     },
@@ -1508,23 +1603,6 @@ export const projects: Project[] = [
     page: pages["sneaker-palace"],
   },
   {
-    slug: "panelyze",
-    name: "Panelyze",
-    icon: { image: panelyzeIcon },
-    card: {
-      image: panelyzeAFullMangaPageOnTheLeftAndTheSa,
-      alt: "Panelyze before and after: a full manga page on the left, an arrow, and the same page split into separate panel images on the right",
-      position: "center",
-      background: "#0d1117",
-      description:
-        "Desktop app that uses the Magi AI model to split manga pages into one image per panel for easy phone reading, with upscaling and a built-in MangaDex downloader.",
-      badge: "Achievement: AI panel detection",
-      stack: ["Python", "Flet", "Magi AI", "Pillow"],
-    },
-    codeUrl: "https://github.com/curlos/panelyze",
-    page: pages["panelyze"],
-  },
-  {
     slug: "markback",
     name: "Markback",
     icon: { image: markbackIcon },
@@ -1537,6 +1615,9 @@ export const projects: Project[] = [
       badge: "Achievement: real frame previews, nothing saved",
       stack: ["HTML", "CSS", "JavaScript", "Chrome Extensions API"],
     },
+    liveUrl:
+      "https://chromewebstore.google.com/detail/markback-%E2%80%93-timestamp-book/ocekekkakaidhegjiddndegpphboaema",
+    liveLabel: "Chrome Web Store",
     codeUrl: "https://github.com/curlos/markback",
     page: pages["markback"],
   },
@@ -1574,7 +1655,7 @@ export const projects: Project[] = [
   },
 ];
 
-export const featuredProjects = projects.slice(0, 3);
+export const featuredProjects = projects.slice(0, 4);
 
 export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug);

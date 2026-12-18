@@ -19,7 +19,7 @@ type Props = {
 // Each card spans 6 rows of the parent grid as a subgrid, so the title, description, badge, stack
 // and links rows line up across cards in the same row.
 export function ProjectCard({ project, as: Heading = "h3", priority = false }: Props) {
-  const { slug, name, card, liveUrl, codeUrl } = project;
+  const { slug, name, card, liveUrl, liveLabel = "Live demo", codeUrl } = project;
   // The heading level tells home (h3) and /projects (h2) apart, which can both be in the document.
   const titleId = `${slug}-${Heading}-title`;
 
@@ -28,7 +28,7 @@ export function ProjectCard({ project, as: Heading = "h3", priority = false }: P
       <Image
         src={card.image}
         alt={card.alt}
-        sizes="(min-width: 1120px) 336px, (min-width: 700px) 50vw, 100vw"
+        sizes="(min-width: 1120px) 516px, (min-width: 968px) 50vw, 100vw"
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : undefined}
         className="-mx-5 aspect-[16/10] w-[calc(100%+2.5rem)] max-w-none object-cover"
@@ -67,7 +67,7 @@ export function ProjectCard({ project, as: Heading = "h3", priority = false }: P
         <div className="flex gap-4">
           {liveUrl && (
             <a href={liveUrl} target="_blank" rel="noopener" aria-describedby={titleId} className={SECONDARY_LINK}>
-              Live demo
+              {liveLabel}
               <ExternalLink size={14} aria-hidden="true" />
             </a>
           )}

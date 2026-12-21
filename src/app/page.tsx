@@ -39,27 +39,6 @@ const HERO_LINKS = [
   { href: `mailto:${EMAIL}`, label: "Email", Icon: Mail, external: false },
 ];
 
-const INDEPENDENT_BULLETS = [
-  {
-    before: "Redesigned the data model of",
-    name: "Statly",
-    slug: "statly",
-    rest: ", a full-stack analytics app (React, TypeScript, Express, MongoDB), cutting page loads from up to 13 seconds to under 1 second.",
-  },
-  {
-    before: "Shipped",
-    name: "Panelyze",
-    slug: "panelyze",
-    rest: ", a Python desktop app that runs AI models locally on Windows and Mac, with 1,500+ automated tests in CI and 9× faster processing on GPUs.",
-  },
-  {
-    before: "Built",
-    name: "Player Lens",
-    slug: "player-lens",
-    rest: ", a five-agent AI commentator for the Microsoft x Premier League hackathon, live on Azure, with a code-based fact checker that blocks invented claims.",
-  },
-];
-
 const QLINK_BULLETS = [
   "Built the shared React, TypeScript and Redux foundation for a framework migration as the first engineer on the new stack, unblocking 3+ engineers on a platform serving 40K+ customers.",
   "Replaced a slow, non-SSR framework with a Next.js landing page platform that 15+ campaign pages were built on.",
@@ -152,37 +131,6 @@ export default function Home() {
           Experience
         </SectionHeading>
         <div className="flex items-center gap-3.5">
-          <span
-            aria-hidden="true"
-            className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-border bg-bg font-mono text-xl font-bold tracking-[-1.2px] text-accent"
-          >
-            {/* The site's CM monogram, as in the favicon (src/lib/og.tsx). */}
-            CM
-          </span>
-          <div className="flex flex-1 flex-wrap items-baseline justify-between gap-2">
-            <h3 className="text-xl font-bold">Software Engineer, Independent Projects</h3>
-            <p className="font-mono text-sm text-muted">Dec 2024 – Present</p>
-          </div>
-        </div>
-        <div className="mt-2.5 flex flex-col gap-1 text-[15px] text-muted">
-          <p>
-            Designing, building and shipping my own software from spec to release, across full-stack web, AI and desktop
-            apps
-          </p>
-          <p className="font-mono text-[13px]">React · TypeScript · Node.js · Python · AI models</p>
-        </div>
-        <ul className="mt-4 flex max-w-[820px] list-disc flex-col gap-2.5 pl-5 text-text-2">
-          {INDEPENDENT_BULLETS.map(({ before, name, slug, rest }) => (
-            <li key={slug}>
-              {before}{" "}
-              <Link href={`/projects/${slug}`} className="border-b border-underline-muted hover:border-accent">
-                {name}
-              </Link>
-              {rest}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-9 flex items-center gap-3.5 border-t border-border pt-6">
           {/* Decorative: the company name is in the heading next to it. */}
           <Image src={qlinkWirelessLogo} alt="" width={40} height={40} className="shrink-0 rounded-lg" />
           <div className="flex flex-1 flex-wrap items-baseline justify-between gap-2">

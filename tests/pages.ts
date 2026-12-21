@@ -1,8 +1,8 @@
 // Mirrors src/data/projects.ts (which imports images, so Playwright can't load it).
 export const PROJECTS = [
   { slug: "statly", name: "Statly" },
-  { slug: "panelyze", name: "Panelyze" },
   { slug: "player-lens", name: "Player Lens" },
+  { slug: "panelyze", name: "Panelyze" },
   { slug: "sneaker-palace", name: "Sneaker Palace" },
   { slug: "markback", name: "Markback" },
   { slug: "murmur", name: "Murmur" },

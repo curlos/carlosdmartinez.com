@@ -159,7 +159,7 @@ const pages: Record<string, ProjectPage> = {
       height: 1080,
     },
     summary:
-      "A dashboard that turns TickTick to-do and focus-timer history into searchable records, stats, goals and rewards.",
+      "A full-stack web app that works alongside TickTick, turning your entire focus and task history into searchable records, detailed stats, medals and daily goal rings.",
     buttons: [
       {
         label: "Live demo",
@@ -196,22 +196,38 @@ const pages: Record<string, ProjectPage> = {
       position: "top left",
     },
     overview:
-      "Statly is a full-stack analytics app for TickTick, the to-do and focus-timer app I use every day. After years of logging, I had 12,000+ focus records and 30,000+ tasks, and TickTick made it hard to filter or search them, so I built Statly to see and search my whole work history. Anyone can sign up and connect their TickTick account, or try guest mode with demo data.",
+      "Statly is a full-stack companion to TickTick, the to-do and focus-timer app I use every day. I wanted to go further with my history: search any session in seconds, see the total time spent on a task and all its subtasks, and get the same motivation I get from the stats and achievements in video games. I use it daily on my own 12,000+ focus records and 30,000+ tasks, and every page loads in under a second. Anyone can sign up and connect their TickTick account, or try guest mode with demo data.",
     features: [
       {
         title: "Stats and charts",
         description:
-          "Focus time and tasks broken down by project and parent task, plus trend curves, a timeline, a yearly view and your top focus days.",
+          "Overview, Task and Focus tabs, with totals that compare today with yesterday, breakdowns by project for any day, week, month or custom range, trend curves for focus time and completed tasks, and heatmaps of when you focus most.",
         page: "Stats page",
         image: statlyStatsPageWithFocusTotalsABreakdown,
         alt: "Stats page with focus totals, a breakdown by project and trend curves",
       },
       {
         title: "Medals and challenges",
-        description: "Rewards for focus and task milestones: daily, weekly, monthly, yearly and lifetime.",
+        description:
+          "Achievements for your work: medals count how often you hit a milestone (a 6-hour day, a 30-hour week), and challenges track lifetime totals.",
         page: "Medals and Challenges pages",
         image: statlyMedalsPageAGridOfFocusMedalsWith,
         alt: "Medals page: a grid of focus medals with how many times each was earned",
+      },
+      {
+        title: "Searchable history",
+        description:
+          "Every focus record as a card with its notes and completed tasks, searchable and filterable by project, task, emotion and date.",
+        page: "Focus Records page",
+        image: statlyFocusRecordsPageATimelineOfFocusR,
+        alt: "Focus Records page: a timeline of focus records with notes and completed tasks",
+      },
+      {
+        title: "Completed tasks by day",
+        description: "Every finished task in one place, grouped by the day it was done.",
+        page: "Completed Tasks page",
+        image: statlyCompletedTasksPageFinishedTasksGrou,
+        alt: "Completed Tasks page: finished tasks grouped by day",
       },
       {
         title: "Emotion tagging",
@@ -223,25 +239,12 @@ const pages: Record<string, ProjectPage> = {
       },
       {
         title: "Goal rings",
-        description: "Daily focus goals shown as rings, with streaks for every goal you hit.",
+        description:
+          "Daily focus goals that fill like Apple Watch rings, each with its own projects, streaks, rest days and per-day goals.",
         page: "Focus Time Goal page",
         image: statlyFocusTimeGoalPageWithThreeConcentr,
         alt: "Focus Time Goal page with three concentric goal rings and streak counts",
         position: "center",
-      },
-      {
-        title: "Searchable history",
-        description: "Search and filter every focus record by project, task, emotion and date.",
-        page: "Focus Records page",
-        image: statlyFocusRecordsPageATimelineOfFocusR,
-        alt: "Focus Records page: a timeline of focus records with notes and completed tasks",
-      },
-      {
-        title: "Completed tasks by day",
-        description: "Every finished task in one place, grouped by the day it was done.",
-        page: "Completed Tasks page",
-        image: statlyCompletedTasksPageFinishedTasksGrou,
-        alt: "Completed Tasks page: finished tasks grouped by day",
       },
     ],
     architecture: {
@@ -361,7 +364,7 @@ const pages: Record<string, ProjectPage> = {
       height: 1080,
     },
     summary:
-      "A live 2D football match where you pick any player and an AI commentator follows only them, with a rating that explains itself.",
+      "Live AI commentary and ratings for any player in a football (soccer) match: pick a player, and an AI commentator follows them while their rating explains every change.",
     buttons: [
       {
         label: "Live demo",
@@ -406,12 +409,12 @@ const pages: Record<string, ProjectPage> = {
       position: "center",
     },
     overview:
-      'Football commentary follows the ball, but many fans follow players. Player Lens lets you pick any of the 22 players and get your own AI commentator talking about that player all match, including off-ball work like pressing that normal coverage skips. I built it for the Microsoft x Premier League "Inside the Game" hackathon in 2026.',
+      'Football commentary follows the ball, but many fans follow players. Player Lens lets you pick any of the 22 players and get your own AI commentator talking about that player all match, including off-ball work like pressing that normal coverage skips. The demo has three simulated matches, but the pipeline only needs a match\'s player positions and events, so a real match feed could plug in. I built it for the Microsoft x Premier League "Inside the Game" hackathon in 2026.',
     features: [
       {
         title: "Pick any player",
         description:
-          "Choose any of the 22 players, and the commentary follows only them. Every player has a live rating.",
+          "Choose any of the 22 players, and the commentary follows only them, including off-ball work like pressing that normal coverage skips. Every player has a live rating.",
         page: "Match viewer, All ratings tab",
         image: playerlensAll22PlayersOnBothTeamsWithTheir,
         alt: "All 22 players on both teams with their live ratings",
@@ -419,7 +422,7 @@ const pages: Record<string, ProjectPage> = {
       },
       {
         title: "A rating that explains itself",
-        description: "The live rating changes with every action and says why.",
+        description: "The live rating changes with every action and says why, and a click replays the moment.",
         page: "Rating panel",
         image: playerlensRatingLog090ForAGoal011ForOff,
         alt: "Rating log: +0.90 for a goal, +0.11 for off-ball pressing, -0.08 for being dispossessed, each with its reason",
@@ -443,7 +446,7 @@ const pages: Record<string, ProjectPage> = {
       },
       {
         title: "Casual or Analyst, English or Spanish",
-        description: "Four versions of the same commentary, in English or Mexican Spanish.",
+        description: "Four versions of the same commentary, in English or Mexican Spanish, switchable at any moment.",
         page: "Viewer settings",
         image: playerlensAnalystCommentaryAndRatingLogInSpa,
         alt: "Analyst commentary and rating log in Spanish",
@@ -538,7 +541,7 @@ const pages: Record<string, ProjectPage> = {
         whatIDid:
           "Built a seeded simulator (the same seed always makes the same match) and calibrated it against Premier League ranges.",
         result:
-          "All 8 benchmarks landed in range across 200 simulated matches, including about 891 passes and 82.7% pass completion per match.",
+          "All 8 benchmarks landed in range on average across 200 simulated matches, including about 891 passes and 82.7% pass completion per match.",
       },
       {
         title: "No made-up facts",
@@ -556,7 +559,7 @@ const pages: Record<string, ProjectPage> = {
         result: "Commentary now covers mistakes as well as highlights, and every rating change is explained.",
       },
     ],
-    role: "I led Player Lens as its product owner. I wrote the plans and specs, decided what the rating rewards, how the commentator sounds and what it may cost, and set the simulator's calibration targets. I directed Claude Code through the build, had outside reviewers (CodeRabbit, a separate Claude review, and Codex on earlier phases) check the code, and tested and listened to the voice changes. The project has 200+ automated tests.",
+    role: "I led Player Lens as its product owner. I wrote the plans and specs, decided what the rating rewards, how the commentator sounds and what it may cost, and set the simulator's calibration targets. I directed Claude Code through the build, had outside reviewers (CodeRabbit, a separate Claude review, and Codex on earlier phases) check the code, and tested and listened to the voice changes. The project has 240+ automated tests.",
   },
   "sneaker-palace": {
     video: {
@@ -566,7 +569,8 @@ const pages: Record<string, ProjectPage> = {
       width: 1920,
       height: 1080,
     },
-    summary: "An online sneaker store where you can search thousands of shoes, read and write reviews, and check out.",
+    summary:
+      "An online sneaker store where you can browse 20,000+ shoes, read and write reviews, and check out with Stripe.",
     buttons: [
       {
         label: "Live demo",
@@ -608,7 +612,7 @@ const pages: Record<string, ProjectPage> = {
       position: "center",
     },
     overview:
-      "Sneaker Palace is a full-stack e-commerce store for sneakers. You can browse and filter a large catalog, read and post reviews with photos, keep a cart, and check out with Stripe in test mode. I built it to practice the full shopping flow end to end, from product data to payment and order history.",
+      "Sneaker Palace is a full-stack e-commerce store for sneakers, covering the whole shopping flow: search and filter 20,000+ shoes from 20+ brands, read and post reviews with photos, keep a cart, check out with Stripe in test mode, and see your order history. 790+ automated tests run on every push to main.",
     features: [
       {
         title: "Large catalog with search",
@@ -620,7 +624,7 @@ const pages: Record<string, ProjectPage> = {
       },
       {
         title: "Product details and reviews",
-        description: "Sizes, photos, and reviews with ratings and images.",
+        description: "Sizes and photos, plus reviews with ratings and images that other shoppers can like or dislike.",
         page: "Product page",
         image: sneakerpalaceProductPageWithASizePickerAndAdd,
         alt: "Product page with a size picker and Add to Bag button",
@@ -641,8 +645,8 @@ const pages: Record<string, ProjectPage> = {
         alt: "Cart with two sneakers and an order summary",
       },
       {
-        title: "Order history",
-        description: "Past orders with their details.",
+        title: "Your account",
+        description: "Favorites, order history, and a saved shoe size that's preselected on every product page.",
         page: "Orders and Order Details pages",
         image: sneakerpalaceYourOrdersPageWithAnOrderOfTwoSn,
         alt: "Your Orders page with an order of two sneakers, its total and a link to the details",
@@ -741,13 +745,14 @@ const pages: Record<string, ProjectPage> = {
         problem: "The app had no automated tests.",
         whatIDid:
           "Added unit and integration tests (Vitest), back-end tests (Supertest with an in-memory MongoDB) and end-to-end tests (Playwright), all run in GitHub Actions.",
-        result: "790+ tests run on every push.",
+        result: "790+ tests run on every push to main.",
       },
       {
-        title: "Caching without stale data",
-        problem: "Data was fetched separately in many components, and cached data could go stale.",
-        whatIDid: "Moved data fetching to RTK Query, with cache invalidation tied to the logged-in user.",
-        result: "Fewer duplicate requests, and correct data after login, logout and new orders.",
+        title: "Moving passwords to bcrypt",
+        problem: "Passwords were stored with reversible AES encryption, so anyone with the key could read them.",
+        whatIDid:
+          "Ran a one-time migration that decrypted each password and re-hashed it with bcrypt, and stopped user endpoints from returning passwords, emails and admin flags to other users.",
+        result: "Every password is now a one-way hash, and no user had to reset theirs.",
       },
     ],
     role: "I built the first version by hand. For the later rework, I planned each change (RTK Query caching, route security, accessibility and the test suite), used Claude Code to help build it, and reviewed the changes in small batches and tested them by hand. I decided what to test and reviewed every test.",
@@ -985,7 +990,8 @@ const pages: Record<string, ProjectPage> = {
       width: 1920,
       height: 1080,
     },
-    summary: "Bookmark moments in YouTube videos and Shorts, add notes, and jump back to them in one click.",
+    summary:
+      "Bookmark moments in YouTube videos and Shorts, see each one as a picture of the exact frame from the video at that second, add notes, and jump back in one click.",
     buttons: [
       {
         label: "Add to Chrome",
@@ -1149,7 +1155,7 @@ const pages: Record<string, ProjectPage> = {
           "Frame images were accidentally being saved in Chrome's sync storage, which is too small for them, so deleting bookmarks failed.",
         whatIDid:
           "Kept frame images out of Chrome storage entirely, saving only the bookmark data, and cached the frames in memory instead.",
-        result: "Deletes work.",
+        result: "Deleting works again, and storage holds only the small bookmark data, well under Chrome's sync limit.",
       },
       {
         title: "Splitting a video into parts",
@@ -1160,7 +1166,7 @@ const pages: Record<string, ProjectPage> = {
         result: "Optional parts with their own time display and progress fill, without changing the video.",
       },
     ],
-    role: "I built the extension with Chrome's extension APIs: bookmarking, frame previews, notes, history, sorting, progress bars, settings, split-into-parts, Shorts support, export and import, and keyboard navigation and screen-reader labels. I also tracked down and fixed bugs in saving and deleting bookmarks.",
+    role: "I started from a freeCodeCamp tutorial's basic add, play and delete, then rebuilt and extended it with Chrome's extension APIs: bookmarking, frame previews, notes, history, sorting, progress bars, settings, split-into-parts, Shorts support, export and import, and keyboard navigation and screen-reader labels. I also tracked down and fixed bugs in saving and deleting bookmarks.",
   },
   murmur: {
     video: {
@@ -1205,7 +1211,8 @@ const pages: Record<string, ProjectPage> = {
       },
       {
         value: "Keyboard-friendly",
-        label: "Move around with Tab, skip links and the J and K keys, checked with an automated accessibility scan",
+        label:
+          "Move around with Tab, skip links and the J and K keys, with a Load more button instead of endless scrolling",
       },
     ],
     top: {
@@ -1218,7 +1225,8 @@ const pages: Record<string, ProjectPage> = {
     features: [
       {
         title: "Real-time feed",
-        description: "Firestore listeners add new posts as they're shared, with a choice of sort order.",
+        description:
+          "New posts and replies appear without refreshing, sorted by newest or by most likes, replies, reposts or bookmarks.",
         page: "Home page",
         image: cardMurmurHomeFeedInDarkModeComposeBox,
         alt: "Home feed with the compose box, a post with an image and the Latest news panel",
@@ -1226,14 +1234,15 @@ const pages: Record<string, ProjectPage> = {
       {
         title: "Full post actions",
         description:
-          "Reply, repost, quote, like and bookmark, plus an activity page with Quotes, Reposts and Likes tabs.",
+          "Reply, repost, quote, like and bookmark. Choose who can reply to each post, and every edit saves the previous version to the post's history.",
         page: "Post page",
         image: murmurAPostWithItsRepliesRepostsLikesAndB,
         alt: "A post with its reply, repost, like and bookmark counts, a link to its quotes and activity, and its replies",
       },
       {
         title: "Profiles and follows",
-        description: "Bio, profile photo, banner, and followers and following lists.",
+        description:
+          "Bio, followers and following lists, and a profile photo and banner you can crop to fit. Posts hold up to 10 images, reordered by drag and drop.",
         page: "Profile page",
         image: murmurAProfilePageWithABannerFollowCount,
         alt: "A profile page with a banner, follow counts and posts",
@@ -1314,25 +1323,27 @@ const pages: Record<string, ProjectPage> = {
     },
     stories: [
       {
-        title: "Live updates without waste",
-        problem: "Pages left Firestore listeners open, costing reads.",
+        title: "Faster image uploads that work with iPhone photos",
+        problem:
+          "Posting 8 images went over Next.js's 1 MB request limit, and HEIC photos from iPhones failed outside Safari.",
         whatIDid:
-          "Made every listener unsubscribe when its component closes, loaded profile pages' liked and reposted posts in chunks of 10 per listener instead of one listener per post, and refreshed less important data on a timer instead of live.",
-        result: "Fewer open listeners.",
+          "Converted and compressed images in the browser, split uploads into requests under 1 MB, and uploaded them to Cloudinary in parallel.",
+        result: "Uploading 4 images went from 3.32s to 1.24s, and iPhone photos work in every browser.",
       },
       {
-        title: "Edit history",
-        problem: "Editing a post shouldn't erase the original.",
+        title: "Infinite scroll trapped keyboard users",
+        problem:
+          "Tabbing through the feed kept loading more posts, so keyboard users could never reach the rest of the page.",
         whatIDid:
-          "An edit creates a new linked version instead of overwriting the post, and an Edit History page at /post/<id>/history shows every version.",
-        result: "Readers can browse every past version of a post.",
+          "Paused auto-loading while the keyboard is in use, added a Load more button that moves focus to the first new post, and added J and K to move between posts.",
+        result: "The whole site can be used with only a keyboard.",
       },
       {
         title: "Every post showed 0 replies",
         problem: "Every post showed 0 replies, even ones that had replies.",
         whatIDid:
-          "Found that the count query sorted replies by a timestamp they didn't have, so Firestore dropped them all. I removed that sort, then stored reply counts on each post with a migration script.",
-        result: "Correct reply counts on every post.",
+          "Replies were counted by fetching each post's replies sorted by date, but reply records had no date field, and Firestore leaves out any record missing the field you sort by. I removed the sort, and now each post stores its own reply, like, repost and bookmark counts, updated in the same write as each action, with a one-time script that filled in counts for existing posts.",
+        result: "Correct counts on every post, read straight from the post instead of fetching all its replies.",
       },
     ],
     role: "I built reposts, quotes, bookmarks, follows, profiles, dark mode, the news section and edit history. Later I used Claude Code for email sign-in, multi-image posts and performance fixes, which I reviewed and tested.",
@@ -1345,7 +1356,8 @@ const pages: Record<string, ProjectPage> = {
       width: 1920,
       height: 1080,
     },
-    summary: "A movie and TV discovery app powered by TMDB, with filters, trailers, accounts and subscription plans.",
+    summary:
+      "A React app for browsing TMDB's movie and TV catalog, with trailers on hover, shareable filters, cast pages and full seasons and episodes.",
     buttons: [
       {
         label: "Live demo",
@@ -1386,18 +1398,20 @@ const pages: Record<string, ProjectPage> = {
       position: "top",
     },
     overview:
-      "ReelHouse is a movie and TV discovery app with data from the TMDB API. You can filter by genre, year and sort order, open detail pages with trailers and cast, and go through shows season by season.",
+      "ReelHouse is a movie and TV discovery app built on TMDB's full catalog. Trailers play when you hover over a title, filters live in the URL so any filtered page can be shared, every actor has a page with their filmography, and shows go season by season, episode by episode. Accounts can subscribe to a plan through Stripe, confirmed on the server.",
     features: [
       {
         title: "Browse and filter",
-        description: "Filter movies and shows by genre, year and sort order, with filters saved in the URL.",
+        description:
+          "Search any movie or show, and filter by genre, year and sort order, with filters saved in the URL so a filtered page can be bookmarked or shared.",
         page: "Movies and TV Shows pages",
         image: reelhouseMoviesPageWithFilterChipsAndAGrid,
         alt: "Movies page with filter chips and a grid of posters",
       },
       {
         title: "Detail pages",
-        description: "Trailers, cast and recommendations.",
+        description:
+          "Every movie and show has a page with its trailer, rating, cast and recommendations, and every actor has one with their biography and filmography.",
         page: "Movie and TV Show pages",
         image: reelhouseTvShowPageWithATrailerDetailsAnd,
         alt: "TV show page with a trailer, details and the first season",
@@ -1524,9 +1538,9 @@ const pages: Record<string, ProjectPage> = {
         title: "Confirming payments",
         problem: "The browser can't be trusted to confirm a payment on its own.",
         whatIDid:
-          "After Stripe's hosted checkout page, a serverless endpoint confirms the session with Stripe before the plan is saved in the app.",
+          "After Stripe's hosted checkout page, a serverless endpoint looks up the session with Stripe and returns the real subscription details.",
         result:
-          "The app only activates a plan after Stripe confirms the payment, and the Stripe secret key stays on the server.",
+          "Saved plans come from Stripe's own subscription data, not the redirect URL, and the Stripe secret key stays on the server.",
       },
     ],
     role: "I built the Movies and TV pages with filters and pagination, the detail and episode pages, and hover trailers. Later I used Claude Code to move data fetching to RTK Query, put filters in the URL and fix bugs, and I reviewed and tested those changes.",
@@ -1551,6 +1565,22 @@ export const projects: Project[] = [
     page: pages["statly"],
   },
   {
+    slug: "player-lens",
+    name: "Player Lens",
+    icon: { image: playerLensIcon },
+    card: {
+      image: playerlensPlayerLensAt8842GLimaScoresTheW,
+      alt: "Player Lens at 88:42: G. Lima scores the winner to make it 3-2, with his 8.9 rating, commentary line and rating log",
+      description:
+        "Pick any player in a football (soccer) match and get a personal AI commentator and a rating that explains itself. Built for the Microsoft x Premier League hackathon.",
+      badge: "Achievement: 5-agent AI pipeline",
+      stack: ["Python", "FastAPI", "React", "Agent Framework", "Azure"],
+    },
+    liveUrl: "https://player-lens.wittysea-a332ed57.eastus.azurecontainerapps.io",
+    codeUrl: "https://github.com/curlos/player-lens",
+    page: pages["player-lens"],
+  },
+  {
     slug: "panelyze",
     name: "Panelyze",
     icon: { image: panelyzeIcon },
@@ -1568,22 +1598,6 @@ export const projects: Project[] = [
     liveLabel: "Download",
     codeUrl: "https://github.com/curlos/panelyze",
     page: pages["panelyze"],
-  },
-  {
-    slug: "player-lens",
-    name: "Player Lens",
-    icon: { image: playerLensIcon },
-    card: {
-      image: playerlensPlayerLensAt8842GLimaScoresTheW,
-      alt: "Player Lens at 88:42: G. Lima scores the winner to make it 3-2, with his 8.9 rating, commentary line and rating log",
-      description:
-        "A live 2D football match where you follow one player, with a personal AI commentator. Built for the Microsoft x Premier League hackathon.",
-      badge: "Achievement: 5-agent AI pipeline",
-      stack: ["Python", "FastAPI", "React", "Agent Framework", "Azure"],
-    },
-    liveUrl: "https://player-lens.wittysea-a332ed57.eastus.azurecontainerapps.io",
-    codeUrl: "https://github.com/curlos/player-lens",
-    page: pages["player-lens"],
   },
   {
     slug: "sneaker-palace",
@@ -1645,7 +1659,7 @@ export const projects: Project[] = [
       image: reelhouseMoviesPageWithFilterChipsAndAGrid,
       alt: "ReelHouse Movies page sorted by highest grossing, with applied filter chips and genre, year and sort dropdowns above a grid of posters",
       description:
-        "Movie and TV discovery app with thousands of titles from the TMDB API, genre, year and sort filters, trailers, season and episode pages, and Stripe subscription plans.",
+        "Movie and TV discovery app built on TMDB's full catalog, with hover trailers, shareable filters, cast pages, season and episode pages, and Stripe subscription plans.",
       badge: "Achievement: RTK Query caching",
       stack: ["React", "Redux Toolkit", "Express", "Firebase", "Stripe"],
     },

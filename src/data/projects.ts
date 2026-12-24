@@ -175,7 +175,18 @@ const pages: Record<string, ProjectPage> = {
       },
     ],
     note: "No TickTick account needed: try guest mode with demo data.",
-    stack: ["React", "TypeScript", "Redux Toolkit", "Node.js", "Express", "MongoDB", "FastAPI", "Hugging Face"],
+    stack: [
+      "React",
+      "TypeScript",
+      "Redux Toolkit",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "FastAPI",
+      "Hugging Face",
+      "Vitest",
+      "Playwright",
+    ],
     stats: [
       {
         value: "13s → <1s",
@@ -352,8 +363,16 @@ const pages: Record<string, ProjectPage> = {
           "Made every record unique per user (record ID + user ID), and added a rule that throws an error if any query is missing a user ID.",
         result: "An import can only ever touch its own account's records.",
       },
+      {
+        title: "Testing the whole app, not just parts of it",
+        problem:
+          "Only a few parts of the app had automated tests, so a change could break a page without anyone noticing.",
+        whatIDid:
+          "Added unit tests for the frontend, tests that run the backend against a temporary MongoDB, and Playwright tests that use the app in a real browser.",
+        result: "About 850 frontend, 720 backend and 33 browser tests now run on GitHub for every pull request.",
+      },
     ],
-    role: "I built Statly on my own, end to end: the product and its 8 pages, the MongoDB data model, an Express API with 60+ endpoints, a Python (FastAPI) service for the emotion model, and the Vercel deployment. I wrote the first version by hand. For the database redesign and later features, I wrote the plans, used Claude Code to help build them, and reviewed and tested the results, checking every page by hand on desktop, iPhone and iPad.",
+    role: "I built Statly on my own, end to end: the product and its 6 core pages, the MongoDB data model, an Express API with 50+ endpoints, a Python (FastAPI) service for the emotion model, and the Vercel deployment. I wrote the first version by hand. For the database redesign and later features, I wrote the plans, used Claude Code to help build them, and reviewed and tested the results, checking every page by hand on desktop, iPhone and iPad.",
   },
   "player-lens": {
     video: {

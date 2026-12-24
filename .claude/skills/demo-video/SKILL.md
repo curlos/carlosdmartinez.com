@@ -14,15 +14,15 @@ Copy the closer one and adapt it. Each folder runs the same pipeline from inside
 `record.mjs → endcard.mjs → edit.mjs`. Each writes `raw/` (takes + `shots.json`), `build/` (temp) and `out/` (final).
 All three are gitignored.
 
-**Use `player-lens/edit.mjs` as the edit template even for silent videos.** Statly's `edit.mjs` uses ffmpeg
-`drawtext`, which Homebrew's ffmpeg doesn't have, and its font folder is gone. Player Lens renders captions as PNGs
-instead, which works with any ffmpeg.
+**Edit template:** `statly/edit.mjs` for silent videos, `player-lens/edit.mjs` for ones with sound. Both render captions
+as PNGs, because Homebrew's ffmpeg has no `drawtext`. Statly's has one segment per shot; if a silent video needs quick cuts
+or several segments from one take, start from `sneaker-palace/edit.mjs`.
 
 ## Which recorder
 
 | Project | Sound? | Recorder | Notes |
 |---|---|---|---|
-| Statly | none | Playwright `recordVideo` | done |
+| Statly | none | Playwright | done; amber accent `#ffba20`. Hide the demo banner and force `--demo-banner-height` to 0 (see `record.mjs`). Completed Tasks starts scrolled past the first day, whose Inbox project shows a raw ID |
 | Player Lens | AI commentary + crowd | OBS | done |
 | Sneaker Palace | none | Playwright | done; monochrome accents |
 | Murmur (formerly Twitter 2.0) | none | Playwright | done; Persimmon accents, NBA account, ≤60 s / <10 MB for the README |
@@ -138,7 +138,7 @@ shot; it can't be fixed in the edit.
 - **Captions:**
   - Two lines: a white headline plus a detail line in **the demoed site's own accent colour**, never another
     project's. Lime `#a3e635` is Player Lens only. Others: ReelHouse `#8B5CF6` / `#A78BFA`, Murmur `#F0532B` / `#FF7A52`,
-    Sneaker Palace monochrome (black and white pills). Keep it in one theme constant (`theme.mjs`), which also drives
+    Sneaker Palace monochrome (black and white pills), Statly `#ffba20`. Keep it in one theme constant (`theme.mjs`), which also drives
     the highlight ring, label and end-card URL.
   - Rendered to transparent 1920×1080 PNGs in Playwright, with Inter embedded as base64 data URLs (otherwise it falls
     back to a serif). The fonts are in `src/assets/fonts/`.
@@ -189,7 +189,7 @@ Claude can't hear or watch the video, so check with measurements and stills, the
 4. **Lines finish:** compare each segment's cut points with the logged line `at + dur`.
 5. **Look:** contact sheets (frames every few seconds), plus stills of every caption and every highlight. For a
    highlight, take stills before and after each click inside it.
-6. **Length and size:** report both. Player Lens was 106 s and about 10 MB; Statly is about 6–7 MB.
+6. **Length and size:** report both. Player Lens was 106 s and about 10 MB; Statly is 87 s and about 8 MB.
 7. **Hand over** with what was checked, and what only the user can judge: voice quality, pacing.
 
 ## Wiring into the site
